@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Best Practices -->
+    <title>EC2 Telemetry Module</title>
+    <meta name="description" content="A dynamic system dashboard serving as a sample web application for EC2 deployment.">
+    
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="dashboard-wrap">
+        <header>
+            <div class="logo-box">
+                <div class="pulse-ring">
+                    <span class="pulse-dot"></span>
+                </div>
+                <h1>EC2 Telemetry Module</h1>
+            </div>
+            <p>Production Environment Node Monitor</p>
+        </header>
+
+        <main>
+            <section class="telemetry-grid">
+                <article class="telemetry-card" id="card-cpu">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                            <rect x="9" y="9" width="6" height="6"></rect>
+                            <line x1="9" y1="1" x2="9" y2="4"></line>
+                            <line x1="15" y1="1" x2="15" y2="4"></line>
+                            <line x1="9" y1="20" x2="9" y2="23"></line>
+                            <line x1="15" y1="20" x2="15" y2="23"></line>
+                            <line x1="20" y1="9" x2="23" y2="9"></line>
+                            <line x1="20" y1="14" x2="23" y2="14"></line>
+                            <line x1="1" y1="9" x2="4" y2="9"></line>
+                            <line x1="1" y1="14" x2="4" y2="14"></line>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">CPU Utilization</h2>
+                    <p class="card-value" id="val-cpu">--%</p>
+                </article>
+
+                <article class="telemetry-card" id="card-mem">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="21" x2="4" y2="14"></line>
+                            <line x1="4" y1="10" x2="4" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12" y2="3"></line>
+                            <line x1="20" y1="21" x2="20" y2="16"></line>
+                            <line x1="20" y1="12" x2="20" y2="3"></line>
+                            <line x1="1" y1="14" x2="7" y2="14"></line>
+                            <line x1="9" y1="8" x2="15" y2="8"></line>
+                            <line x1="17" y1="16" x2="23" y2="16"></line>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Memory Allocation</h2>
+                    <p class="card-value" id="val-mem">--</p>
+                </article>
+
+                <article class="telemetry-card" id="card-net">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Active Connections</h2>
+                    <p class="card-value" id="val-net">--</p>
+                </article>
+
+                <article class="telemetry-card highlight-card" id="card-status">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">System Status</h2>
+                    <p class="card-value status-good" id="val-status">Initializing...</p>
+                </article>
+            </section>
+
+            <section class="system-details" aria-labelledby="details-heading">
+                <h3 id="details-heading">Instance Metadata</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Instance Uptime</span>
+                        <span class="detail-data" id="val-uptime">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Service API</span>
+                        <span class="detail-data">RESTful JSON</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Deployment Architecture</span>
+                        <span class="detail-data">Single-Process Node.js</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Designed for AWS Deployment Exercises. Continuously polling `/api/data`.</p>
+        </footer>
+    </div>
+    <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "ec2-deployment-app",
+  "version": "1.0.0",
+  "description": "A Node.js and Express application tailored for learning AWS EC2 deployments.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "ec2",
+    "deployment",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
